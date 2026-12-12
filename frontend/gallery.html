@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery &middot; Tess &amp; Colton</title>
+  <meta name="description" content="Photos of Tess and Colton.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-bar">
+    <a class="bar-name" href="/">Tess + Colton</a>
+    <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </header>
+  <nav class="menu" id="menu" hidden>
+    <a href="/#weekend">The Weekend</a>
+    <a href="/#travel">Getting Here</a>
+    <a href="/#stay">Where to Stay</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/#registry">Registry</a>
+  </nav>
+
+  <main class="gallery-page">
+    <h2>Gallery</h2>
+    <p class="lead">A few of our favourites.</p>
+    <!-- The photos, in order: a thumbnail for the grid, linking to a larger copy. -->
+    <div class="gallery" id="gallery">
+      <!-- gallery:start -->
+      <p class="lead">Photos coming soon.</p>
+      <!-- gallery:end -->
+    </div>
+  </main>
+
+  <!-- One photo at a time, full screen (js/gallery.js). -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo">
+    <img alt="" tabindex="-1">
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <button class="lightbox-next" type="button" aria-label="Next photo">&rsaquo;</button>
+  </dialog>
+
+  <!-- The closing photo: film 28, the two of us at sunset over Howe Sound. -->
+  <footer class="site-footer" role="img" aria-label="Tess and Colton holding hands at sunset above Howe Sound"></footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
