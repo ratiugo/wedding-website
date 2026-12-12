@@ -13,7 +13,7 @@ ENV ?= dev
 SITE_URL = https://$(if $(filter prod,$(ENV)),tessandcolton.com,dev.tessandcolton.com)
 SHEET_ID = $(if $(filter prod,$(ENV)),$(PROD_GOOGLE_SHEET_ID),$(DEV_GOOGLE_SHEET_ID))
 
-.PHONY: start stop sheet-setup load-guests send-update gallery test format lint
+.PHONY: start stop sheet-setup load-guests send-update test format lint
 
 # Start the RSVP Lambda and fake AWS, create the bucket and the example invitations,
 # then serve the site and API (Ctrl+C to stop).
@@ -52,13 +52,6 @@ send-update:
 		-e REPLY_TO=$(REPLY_TO) \
 		send-update /updates/$(notdir $(FILE)) \
 		--preview /updates/$(basename $(notdir $(FILE))).preview.html
-
-# Rebuild the photo gallery (frontend/gallery.html) from the photos in GALLERY_DIR,
-# set in backend/.env: web copies without metadata, in filename order. Needs cwebp
-# (brew install webp).
-gallery:
-	$(if $(GALLERY_DIR),,$(error Set GALLERY_DIR in backend/.env to the folder of gallery photos))
-	python3 scripts/build_gallery.py "$(GALLERY_DIR)"
 
 # Run the backend tests (the database, S3, SES and Google Sheets are all mocked).
 test:
