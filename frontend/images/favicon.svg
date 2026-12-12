@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- T+C in thin typewriter-style strokes, for the browser tab. -->
+  <rect width="64" height="64" rx="12" fill="#231d16"/>
+  <g fill="none" stroke="#f1edf2" stroke-width="3" stroke-linecap="square">
+    <path d="M10 22h14M17 22v20"/>
+    <path d="M28 32h8M32 28v8"/>
+    <path d="M54 25.5A8.5 9.5 0 1 0 54 38.5"/>
+  </g>
+</svg>

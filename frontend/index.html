@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tess &amp; Colton</title>
-  <meta name="description" content="Tess and Colton are getting married on September 11, 2027, in Qualicum, British Columbia.">
+  <meta name="description" content="Tess and Colton are getting married on September 11, 2027, at Flowerbeds Farm in Qualicum Beach, British Columbia.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wdth,wght@50..200,200..400&family=Poppins:wght@200;300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/golden-hopes.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="home">
@@ -19,86 +21,73 @@
     </button>
   </header>
   <nav class="menu" id="menu" hidden>
-    <a href="/#wedding">Wedding</a>
-    <a href="/#travel">Travel</a>
-    <a href="/#weekend">Weekend</a>
-    <a href="/#registry">Registry</a>
+    <a href="/#weekend">The Weekend</a>
+    <a href="/#travel">Getting Here</a>
+    <a href="/#stay">Where to Stay</a>
     <a href="/#faq">FAQ</a>
-    <a href="/rsvp">RSVP</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/#registry">Registry</a>
   </nav>
 
   <section class="hero">
-    <h1>Tess + Colton</h1>
+    <div class="hero-content">
+      <h1>Tess and Colton</h1>
+    </div>
+    <a class="scroll-cue" href="#weekend" aria-label="Scroll to the weekend"></a>
   </section>
 
   <main>
-    <!-- A photo beside the details, then a blank tile beside an ink tile. -->
-    <section class="tiles" id="wedding">
-      <img class="tile tile-photo" src="images/wedding.jpg" alt="">
-      <div class="tile tile-text">
-        <h2>Wedding Day</h2>
-        <p class="date"><time datetime="2027-09-11">September 11, 2027</time></p>
-        <p>Ceremony time to come</p>
-        <p>Venue to come</p>
-        <p>Qualicum, British Columbia</p>
-        <p>Dress code to come</p>
+    <!-- Peak's split: a square photo edge to edge on one half, the details centred on
+         white on the other. On phones the photo sits on top. -->
+    <section class="split" id="weekend">
+      <img class="split-photo" src="images/details.webp" width="1400" height="2100" loading="lazy"
+           alt="Colton lifting Tess in a hug on a granite lookout above the water">
+      <div class="split-text">
+        <h2>The Weekend</h2>
+        <p class="date"><time datetime="2027-09-10">September 10</time>&ndash;<time datetime="2027-09-12">12, 2027</time></p>
+        <p class="venue"><a href="https://flowerbedsfarm.com/" target="_blank" rel="noopener">Flowerbeds Farm</a></p>
+        <p>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Flowerbeds%20Farm%2C%20707%20Spider%20Lake%20Road%2C%20Qualicum%20Beach%20BC" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            707 Spider Lake Road, Qualicum Beach
+          </a>
+        </p>
+        <ol class="days">
+          <li><h3>Friday</h3><p>BBQ</p></li>
+          <li><h3>Saturday</h3><p>Ceremony and reception</p></li>
+          <li><h3>Sunday</h3><p>Brunch</p></li>
+        </ol>
       </div>
-      <div class="tile tile-blank" aria-hidden="true"></div>
-      <div class="tile tile-ink" aria-hidden="true"></div>
     </section>
 
-    <!-- The same, mirrored. -->
-    <section class="tiles mirrored" id="travel">
-      <div class="tile tile-text">
-        <h2>Travel</h2>
-        <p class="date">Vancouver Island</p>
-        <p>Qualicum is on the east coast of the island,<br>about halfway between Nanaimo and Courtenay.</p>
-      </div>
-      <img class="tile tile-photo" src="images/travel.jpg" alt="">
-      <div class="tile tile-ink" aria-hidden="true"></div>
-      <div class="tile tile-blank" aria-hidden="true"></div>
+    <!-- The Howe Sound photo full width, with the title over it, then the details. -->
+    <section class="photo-header" id="travel">
+      <h2>Getting Here</h2>
     </section>
-
     <section class="section">
-      <div class="columns">
-        <article>
-          <h3>By Air</h3>
-          <p>Nanaimo Airport (YCD) and Comox Valley Airport (YQQ) are each under an hour's drive away, with flights from Vancouver and Calgary.</p>
-          <a class="button" href="https://www.google.com/travel/flights" target="_blank" rel="noopener">Find a Flight</a>
-        </article>
-        <article>
-          <h3>By Ferry</h3>
-          <p>From Vancouver, BC Ferries sails from Horseshoe Bay to Nanaimo, then it's about 45 minutes' drive north.</p>
-          <a class="button" href="https://www.bcferries.com" target="_blank" rel="noopener">BC Ferries</a>
-        </article>
-      </div>
-      <h3 class="subhead">Where to Stay</h3>
-      <p>Hotel details to come.</p>
+      <h3>By ferry to Nanaimo</h3>
+      <p>The farm is a short drive from the Duke Point ferry terminal in Nanaimo. If you're flying into Vancouver (YVR), we recommend sailing from Tsawwassen, the closest terminal to the airport. From Duke Point, it's just under an hour's drive to the farm.</p>
+      <p>Ferries can fill up on September weekends, so we suggest booking ahead. If you'd like a hand planning your travel, just let us know.</p>
+      <p class="buttons">
+        <a class="button" href="https://www.bcferries.com/RouteSelectionPage" target="_blank" rel="noopener">Book a Ferry</a>
+        <a class="button" href="https://www.bcferries.com/routes-fares/schedules" target="_blank" rel="noopener">Ferry Schedules</a>
+      </p>
     </section>
 
-    <div class="wash" aria-hidden="true"></div>
-
-    <section class="section" id="weekend">
-      <h2>The Weekend</h2>
-      <ul class="schedule">
-        <li>
-          <h3>Saturday</h3>
-          <p class="when">September 11</p>
-          <p>Ceremony and reception</p>
-        </li>
-      </ul>
-      <p class="note">More of the weekend to come</p>
+    <!-- The camp photo full width, with the title over it, then the details. -->
+    <section class="photo-header" id="stay">
+      <h2>Where to Stay</h2>
     </section>
-
-    <div class="wash" aria-hidden="true"></div>
-
-    <section class="section" id="registry">
-      <h2>Registry</h2>
-      <p class="lead">Having you there is the best gift of all.</p>
-      <p>Registry details to come.</p>
+    <section class="section">
+      <h3>Camping</h3>
+      <p>There's camping on site at Flowerbeds Farm. Let us know if you'd like a spot.</p>
+      <h3 class="subhead">Rentals</h3>
+      <p>There are plenty of rentals nearby in Qualicum Beach and Parksville.</p>
+      <p class="buttons">
+        <a class="button" href="https://www.airbnb.ca/s/Qualicum-Beach--British-Columbia/homes?checkin=2027-09-10&amp;checkout=2027-09-12" target="_blank" rel="noopener">Airbnb</a>
+        <a class="button" href="https://www.vrbo.com/search?destination=Qualicum%20Beach%2C%20British%20Columbia%2C%20Canada&amp;startDate=2027-09-10&amp;endDate=2027-09-12" target="_blank" rel="noopener">Vrbo</a>
+      </p>
     </section>
-
-    <div class="wash" aria-hidden="true"></div>
 
     <section class="section" id="faq">
       <h2>FAQ</h2>
@@ -106,21 +95,33 @@
         <dt>Can I bring a guest?</dt>
         <dd>Your invitation lists everyone we've saved a seat for, including any plus-one.</dd>
         <dt>How do I RSVP?</dt>
-        <dd>Enter the code from your invitation on the <a href="/rsvp">RSVP page</a>. You can change your answers any time.</dd>
+        <dd>Your formal invitation will have a code for RSVPing here on the website.</dd>
         <dt>What if I have a question?</dt>
-        <dd>Reply to any of our emails and it will reach us.</dd>
+        <dd>Email us at <a href="mailto:coltontfw@gmail.com">coltontfw@gmail.com</a> or <a href="mailto:tess.osborne@hotmail.com">tess.osborne@hotmail.com</a>, or reply to any of our emails.</dd>
       </dl>
     </section>
 
-    <section class="section rsvp-callout" id="rsvp">
-      <h2>RSVP</h2>
-      <p class="lead">We hope you can join us.</p>
-      <a class="button" href="/rsvp">RSVP</a>
+    <section class="section gallery-callout" id="gallery">
+      <h2>Gallery</h2>
+      <!-- The gallery's first three photos, written by `make gallery`. -->
+      <a class="gallery-teaser" href="/gallery" aria-label="See all the photos">
+        <!-- teaser:start -->
+
+        <!-- teaser:end -->
+      </a>
+      <a class="button" href="/gallery">See the Photos</a>
+    </section>
+
+    <section class="section" id="registry">
+      <h2>Registry</h2>
+      <p>Registry details to come.</p>
     </section>
   </main>
 
-  <footer class="site-footer">Tess + Colton &middot; 09.11.27</footer>
+  <!-- The closing photo: film 28, the two of us at sunset over Howe Sound. -->
+  <footer class="site-footer" role="img" aria-label="Tess and Colton holding hands at sunset above Howe Sound"></footer>
 
   <script src="js/menu.js"></script>
+  <script src="js/reveal.js"></script>
 </body>
 </html>

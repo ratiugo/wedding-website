@@ -36,6 +36,8 @@ make load-guests  # add new invitations from dev's Invite list to dev's table, a
 make send-update FILE=updates/<name>.txt
                   # email an update to dev's guests, after showing who and asking;
                   # ENV=prod for real guests (message format in scripts/send_update.py)
+make gallery      # rebuild the photo gallery from the folder GALLERY_DIR in backend/.env
+                  # (macOS, needs cwebp: brew install webp)
 ```
 
 The local database starts with the example invitations in
