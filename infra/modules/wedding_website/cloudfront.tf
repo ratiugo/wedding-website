@@ -30,7 +30,7 @@ resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   is_ipv6_enabled     = true
   aliases             = var.domains
-  default_root_object = var.home_page
+  default_root_object = "index.html"
   price_class         = "PriceClass_100"
 
   origin {

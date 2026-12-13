@@ -65,10 +65,6 @@ module "wedding_website" {
   environment = "prod"
   domains     = ["tessandcolton.com", "www.tessandcolton.com"]
 
-  # The save-the-date until invitations go out; then index.html and rsvp_open = true.
-  home_page = "save-the-date.html"
-  rsvp_open = false
-
   sender_name      = "Wedding RSVPs"
   sender_email     = "rsvp@tessandcolton.com"
   recipient_emails = var.recipient_emails
