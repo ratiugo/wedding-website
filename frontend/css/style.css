@@ -1,15 +1,17 @@
 :root {
-  /* A forest palette from the landing photo (film 35): pale sage behind the text,
-     with muted greens for type and lines. */
-  --bg: #eef0e9;
-  --paper: #e3e7dc;
-  --text: #4a5247;
-  --muted: #7d867a;
-  --taupe: #c4cbbc;
-  --mist: #d3d9cc;
+  /* A forest palette from the landing photo (film 35): Alabaster Sage behind the text,
+     with deep greens for type and lines. */
+  --bg: #d4dac6;
+  --paper: #c9cfbc;
+  --text: #3a4237;
+  --muted: #59625a;
+  --taupe: #aaae9e;
+  --mist: #b6bbaa;
   /* Form fields and cards, a lighter sage so they stand out from the page. */
-  --field: #f7f8f4;
-  --ink: #3d463b;
+  --field: #eef0e8;
+  --ink: #2f362d;
+  /* Text and lines over photos: Alabaster Sage, the page colour, so they tie together. */
+  --on-photo: #d4dac6;
   --error: #a4442f;
   /* Classic serifs beside the Golden Hopes script: Cormorant Garamond for titles and
      labels, EB Garamond for reading. */
@@ -55,7 +57,7 @@ h2 {
   line-height: 1.2;
   margin: 0 0 1.5rem;
   text-align: center;
-  color: #5f6a5c;
+  color: #4c5649;
 }
 h3 { margin: 0 0 .5rem; color: var(--ink); }
 
@@ -76,7 +78,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
   height: 68px;
   padding: 0 clamp(1.25rem, 3vw, 2.25rem);
   background: var(--bg);
-  border-bottom: 1px solid #dde2d5;
+  border-bottom: 1px solid #c1c6b4;
   transition: background .3s, border-color .3s;
 }
 /* Our names: the typewriter font at its thinnest, slightly condensed. */
@@ -86,11 +88,11 @@ a { color: var(--ink); text-underline-offset: 3px; }
 .home .site-bar { position: fixed; inset: 0 0 auto; }
 .site-bar.over-hero { background: transparent; border-color: transparent; }
 .site-bar.over-hero .bar-name { opacity: 0; pointer-events: none; }
-.site-bar.over-hero .menu-button span { background: #fff; box-shadow: 0 0 8px rgba(0, 0, 0, .5); }
-/* Over the open menu the bar is clear, with white names and X. */
+.site-bar.over-hero .menu-button span { background: var(--on-photo); box-shadow: 0 0 8px rgba(0, 0, 0, .5); }
+/* Over the open menu the bar is clear, with pale names and X. */
 .site-bar.menu-open { background: transparent; border-color: transparent; }
-.site-bar.menu-open .bar-name { opacity: 1; pointer-events: auto; color: #fff; }
-.site-bar.menu-open .menu-button span { background: #fff; }
+.site-bar.menu-open .bar-name { opacity: 1; pointer-events: auto; color: var(--on-photo); }
+.site-bar.menu-open .menu-button span { background: var(--on-photo); }
 
 /* Two thin lines that cross into an X while the menu is open. */
 .menu-button {
@@ -132,8 +134,8 @@ a { color: var(--ink); text-underline-offset: 3px; }
   backdrop-filter: blur(14px);
   font-size: 1.1rem;
 }
-.menu a { color: #fff; text-decoration: none; text-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
-.menu a:hover { color: rgba(255, 255, 255, .7); }
+.menu a { color: var(--on-photo); text-decoration: none; text-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.menu a:hover { color: #fff; }
 
 /* Our names in a script, Golden Hopes (free for personal use, by Subectype). */
 @font-face {
@@ -175,7 +177,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
   letter-spacing: 0;
   font-size: clamp(3rem, 5.2vw, 4.8rem);
   line-height: 1.15;
-  color: rgba(255, 255, 255, .94);
+  color: var(--on-photo);
   text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -196,7 +198,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
   content: "";
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--on-photo);
   animation: draw 2.4s ease-in-out infinite;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
@@ -239,7 +241,8 @@ main.opt-out { max-width: 32rem; min-height: 80vh; display: flex; flex-direction
 
 /* The weekend's details: the venue, then each day side by side. */
 .venue { margin: 0 auto .5rem !important; font-family: var(--display); text-transform: uppercase; letter-spacing: .25em; }
-.venue a { text-decoration: none; }
+.venue a { text-decoration: none; border-bottom: 1px solid var(--taupe); padding: 0 0 .1em .25em; }
+.venue a:hover { border-color: var(--muted); }
 .days {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -282,15 +285,21 @@ main.opt-out { max-width: 32rem; min-height: 80vh; display: flex; flex-direction
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(rgba(20, 24, 20, .18), rgba(20, 24, 20, .18)), var(--photo) var(--crop, center) / cover;
+  background: var(--shade, linear-gradient(rgba(20, 24, 20, .18), rgba(20, 24, 20, .18))), var(--photo) var(--crop, center) / cover;
   filter: var(--soften, none);
 }
-.photo-header h2 { margin: 0; color: #fff; font-size: clamp(2rem, 5vw, 3.25rem); text-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+.photo-header h2 { margin: 0; color: var(--on-photo); font-size: clamp(2rem, 5vw, 3.25rem); text-shadow: var(--glow, 0 1px 4px rgba(0, 0, 0, .35), 0 0 22px rgba(0, 0, 0, .3)); }
 .photo-header + .section { padding-top: clamp(3rem, 7vw, 5rem); }
 /* Howe Sound, with the ferry. */
 #travel { --photo: url("../images/travel.webp"); --crop: center 62%; }
-/* The campsite, its bright phone colours muted to sit with the film photos. */
-#stay { --photo: url("../images/stay.webp"); --crop: center 55%; --soften: saturate(.7) sepia(.12) brightness(.97); }
+/* The campsite at sunset. Its sky is bright behind the title, so the middle is shaded
+   a touch more, fading out gently. */
+#stay {
+  --glow: 0 1px 4px rgba(0, 0, 0, .45), 0 0 26px rgba(0, 0, 0, .45);
+  --photo: url("../images/stay.webp");
+  --crop: center 55%;
+  --shade: radial-gradient(ellipse 50% 40% at center, rgba(15, 18, 15, .28), rgba(15, 18, 15, .16) 60%, rgba(15, 18, 15, .14));
+}
 
 /* An address that opens in Google Maps, with a pin. */
 .map-link { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; border-bottom: 1px solid var(--taupe); }
@@ -317,7 +326,7 @@ main.opt-out { max-width: 32rem; min-height: 80vh; display: flex; flex-direction
 .faq dd { margin: .35rem 0 2rem; }
 @media (min-width: 760px) {
   .faq { display: grid; grid-template-columns: 15rem 1fr; text-align: left; }
-  .faq dt, .faq dd { margin: 0; padding: 1.25rem 0; border-top: 1px solid rgba(196, 203, 188, .7); }
+  .faq dt, .faq dd { margin: 0; padding: 1.25rem 0; border-top: 1px solid rgba(170, 174, 158, .7); }
   .faq dt { padding-right: 2rem; }
 }
 
