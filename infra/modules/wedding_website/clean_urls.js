@@ -7,7 +7,7 @@
 //   /index.html    redirects to /
 //   /rsvp/         redirects to /rsvp
 //
-// "/" itself is CloudFront's default root object (the home_page variable).
+// "/" itself is CloudFront's default root object, index.html.
 // backend/scripts/dev_server.py follows the same rules locally.
 
 function handler(event) {

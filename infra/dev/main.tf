@@ -60,10 +60,6 @@ module "wedding_website" {
   environment = "dev"
   domains     = ["dev.tessandcolton.com"]
 
-  # The full site, with the save-the-date at /save-the-date.
-  home_page = "index.html"
-  rsvp_open = true
-
   sender_name      = "Wedding RSVPs (dev)"
   sender_email     = "rsvp-dev@tessandcolton.com"
   recipient_emails = var.recipient_emails

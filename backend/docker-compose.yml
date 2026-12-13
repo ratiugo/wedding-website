@@ -9,7 +9,6 @@ services:
     environment:
       INVITATIONS_TABLE: wedding-invitations
       RSVP_BUCKET: wedding-rsvps
-      RSVP_OPEN: "true"
       AWS_ENDPOINT_URL: http://aws:5000
       AWS_ACCESS_KEY_ID: local
       AWS_SECRET_ACCESS_KEY: local

@@ -18,7 +18,6 @@ resource "aws_lambda_function" "rsvp" {
     variables = {
       INVITATIONS_TABLE = aws_dynamodb_table.invitations.name
       RSVP_BUCKET       = aws_s3_bucket.rsvps.id
-      RSVP_OPEN         = tostring(var.rsvp_open)
     }
   }
 
