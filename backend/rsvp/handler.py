@@ -8,15 +8,12 @@ Lambda serving the website's RSVP form.
 """
 
 import json
-import os
 
 from invitation import BadRequest, Invitation
 
 GET = "GET /rsvp/{invite_code}"
 PUT = "PUT /rsvp/{invite_code}"
 OPT_OUT = "POST /rsvp/{invite_code}/opt-out"
-
-RSVP_OPEN = os.environ.get("RSVP_OPEN") == "true"
 
 
 def lambda_handler(event, _context):
@@ -27,8 +24,6 @@ def lambda_handler(event, _context):
     route = event.get("routeKey")
     if route not in (GET, PUT, OPT_OUT):
         return response(404, {"error": "Not found"})
-    if route in (GET, PUT) and not RSVP_OPEN:
-        return response(403, {"error": "RSVPs aren't open yet."})
 
     invitation = Invitation.get(event["pathParameters"]["invite_code"])
     if invitation is None:

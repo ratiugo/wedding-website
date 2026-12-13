@@ -8,16 +8,6 @@ variable "domains" {
   type        = list(string)
 }
 
-variable "home_page" {
-  description = "The page in frontend/ that the site's root (/) shows, e.g. save-the-date.html."
-  type        = string
-}
-
-variable "rsvp_open" {
-  description = "Whether the RSVP API looks up and saves invitations. Off until invitations go out."
-  type        = bool
-}
-
 variable "sender_name" {
   description = "The name RSVP emails show as coming from, e.g. \"Wedding RSVPs\"."
   type        = string
