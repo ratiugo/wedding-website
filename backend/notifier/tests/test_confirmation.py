@@ -85,9 +85,10 @@ def test_it_goes_to_the_invitations_email():
     assert sent_email()["Destination"] == {"ToAddresses": ["jamie@example.com"]}
 
 
-def test_replies_go_to_reply_to():
+def test_replies_go_to_everyone_in_reply_to():
     send_confirmation(EVENT)
-    assert sent_email()["ReplyToAddresses"] == ["us@example.com"]
+    assert sent_email()["ReplyToAddresses"] == ["us@example.com", "you@example.com"]
+    assert sent_email()["FeedbackForwardingEmailAddress"] == "us@example.com"
 
 
 def test_an_invitation_without_an_email_gets_nothing():

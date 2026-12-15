@@ -1,7 +1,7 @@
 """
 The confirmation email a guest gets for their RSVP, sent through SES from
-GUEST_SENDER to the invitation's email in INVITATIONS_TABLE. Replies and bounce
-notifications go to REPLY_TO.
+GUEST_SENDER to the invitation's email in INVITATIONS_TABLE. Replies go to every
+address in the comma-separated REPLY_TO, and bounce notifications to the first.
 """
 
 import logging
@@ -16,7 +16,7 @@ import mail
 from events import EVENTS, coming_to
 
 GUEST_SENDER = os.environ["GUEST_SENDER"]
-REPLY_TO = os.environ["REPLY_TO"]
+REPLY_TO = os.environ["REPLY_TO"].split(",")
 SITE_URL = os.environ["SITE_URL"]
 FOOTER = "Something not right? Just reply to this email."
 

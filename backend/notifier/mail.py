@@ -24,13 +24,16 @@ def content(subject, text, html, headers=()):
     return {"Simple": simple}
 
 
-def send(sender, to, email_content, reply_to=None):
+def send(sender, to, email_content, reply_to=()):
     """
-    Send an email through SES to the list of addresses `to`. Replies and bounce
-    notifications go to reply_to, if given.
+    Send an email through SES to the list of addresses `to`. Replies go to every
+    address in reply_to, if given, and bounce notifications to the first.
     """
     reply = (
-        {"ReplyToAddresses": [reply_to], "FeedbackForwardingEmailAddress": reply_to}
+        {
+            "ReplyToAddresses": list(reply_to),
+            "FeedbackForwardingEmailAddress": reply_to[0],
+        }
         if reply_to
         else {}
     )

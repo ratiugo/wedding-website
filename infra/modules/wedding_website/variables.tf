@@ -34,8 +34,8 @@ variable "guest_sender_email" {
 }
 
 variable "reply_to" {
-  description = "Where replies and bounce notifications for guest emails go."
-  type        = string
+  description = "Where replies to guest emails go. Bounce notifications go to the first."
+  type        = list(string)
 }
 
 variable "alarm_email" {
