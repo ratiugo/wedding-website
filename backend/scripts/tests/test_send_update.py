@@ -26,7 +26,7 @@ def settings(monkeypatch):
     """
     monkeypatch.setattr(send_update, "SITE_URL", "https://example.com")
     monkeypatch.setattr(send_update, "SENDER", "Us <hello@example.com>")
-    monkeypatch.setattr(send_update, "REPLY_TO", "us@example.com")
+    monkeypatch.setattr(send_update, "REPLY_TO", ["us@example.com", "you@example.com"])
     monkeypatch.setattr(mail, "ses", MagicMock())
     monkeypatch.setattr(send_update.time, "sleep", lambda _: None)
 
@@ -185,7 +185,7 @@ def test_test_sends_a_copy_to_reply_to(monkeypatch):
 
     confirm_send(MESSAGE, invitation(), can_send=False)
 
-    assert sent_email()["Destination"] == {"ToAddresses": ["us@example.com"]}
+    assert sent_email()["Destination"] == {"ToAddresses": ["us@example.com", "you@example.com"]}
 
 
 # The email
@@ -229,7 +229,7 @@ def test_an_update_goes_to_the_invitations_email():
 def test_replies_and_bounces_go_to_reply_to():
     send_update.send_email(MESSAGE, invitation())
 
-    assert sent_email()["ReplyToAddresses"] == ["us@example.com"]
+    assert sent_email()["ReplyToAddresses"] == ["us@example.com", "you@example.com"]
     assert sent_email()["FeedbackForwardingEmailAddress"] == "us@example.com"
 
 
@@ -246,9 +246,9 @@ def test_the_unsubscribe_header_opens_the_invitations_opt_out_page():
 
 
 def test_a_test_send_goes_to_the_given_address_marked_test():
-    send_update.send_email(MESSAGE, invitation(), to="us@example.com")
+    send_update.send_email(MESSAGE, invitation(), to=["us@example.com", "you@example.com"])
 
-    assert sent_email()["Destination"] == {"ToAddresses": ["us@example.com"]}
+    assert sent_email()["Destination"] == {"ToAddresses": ["us@example.com", "you@example.com"]}
     subject = sent_email()["Content"]["Simple"]["Subject"]["Data"]
     assert subject == "[Test] The itinerary is up"
 

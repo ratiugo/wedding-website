@@ -23,7 +23,7 @@ variable "recipient_emails" {
 
 variable "reply_to" {
   description = "Where guest email replies go. Set in terraform.tfvars, which is gitignored."
-  type        = string
+  type        = list(string)
 }
 
 provider "aws" {

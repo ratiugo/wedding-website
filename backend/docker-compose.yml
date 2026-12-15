@@ -120,7 +120,7 @@ services:
       # scripts/send_update.py requires these; its tests set their own values.
       SITE_URL: https://example.com
       SENDER: Us <hello@example.com>
-      REPLY_TO: us@example.com
+      REPLY_TO: us@example.com,you@example.com
       PYTHONPATH: /backend/rsvp:/backend/scripts:/backend/notifier:/backend/shared:/var/task
     volumes:
       - ./:/backend
@@ -137,7 +137,7 @@ services:
       SENDER_EMAIL: rsvp@example.com
       RECIPIENT_EMAILS: colton@example.com,tess@example.com
       GUEST_SENDER: Us <hello@example.com>
-      REPLY_TO: us@example.com
+      REPLY_TO: us@example.com,you@example.com
       SITE_URL: https://example.com
       INVITATIONS_TABLE: wedding-invitations
       AWS_DEFAULT_REGION: us-east-1

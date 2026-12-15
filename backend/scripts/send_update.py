@@ -23,7 +23,7 @@ Headers:
 
 Invitations without an email, or with updates_opt_out set, are skipped. Before
 sending, the script lists the recipients, writes an HTML preview, and prompts:
-"yes" sends, and "test" sends one copy to REPLY_TO. A test works even when everyone
+"yes" sends, and "test" sends a copy to REPLY_TO. A test works even when everyone
 already has the update.
 
 The update's name is the message file's name without .txt. After each send, it's
@@ -49,7 +49,8 @@ from load_guests import get_invitations
 
 SITE_URL = os.environ["SITE_URL"]
 SENDER = os.environ["SENDER"]
-REPLY_TO = os.environ["REPLY_TO"]
+# Comma-separated: replies go to all of them.
+REPLY_TO = os.environ["REPLY_TO"].split(",")
 
 AUDIENCES = ("accepted", "no-response", "everyone")
 HEADERS = ("subject", "audience", "heading")
@@ -219,7 +220,7 @@ def confirm_send(message, sample, can_send):
     options = "Type yes to send, test" if can_send else "Type test"
     while True:
         answer = input(
-            f"\n{options} to send one copy to {REPLY_TO}, or anything else to stop: "
+            f"\n{options} to send a copy to {', '.join(REPLY_TO)}, or anything else to stop: "
         ).strip()
         if answer == "yes" and can_send:
             return True
@@ -227,7 +228,7 @@ def confirm_send(message, sample, can_send):
             print("Nothing was sent.")
             return False
         send_email(message, sample, to=REPLY_TO)
-        print(f"Sent a test to {REPLY_TO}.")
+        print(f"Sent a test to {', '.join(REPLY_TO)}.")
 
 
 def send_to_recipients(table, message, recipients):
@@ -254,9 +255,9 @@ def send_to_recipients(table, message, recipients):
 
 def send_email(message, invitation, to=None):
     """
-    Send the update for an invitation to its email, or to `to` as a test.
+    Send the update for an invitation to its email, or to the list `to` as a test.
 
-    Replies and bounce notifications go to REPLY_TO. The List-Unsubscribe header
+    Replies go to REPLY_TO, and bounce notifications to its first address. The List-Unsubscribe header
     points to the invitation's opt-out page.
     """
     email_content = mail.content(
@@ -265,7 +266,7 @@ def send_email(message, invitation, to=None):
         render_html(message, invitation),
         headers=[{"Name": "List-Unsubscribe", "Value": f"<{opt_out_url(invitation)}>"}],
     )
-    mail.send(SENDER, [to or invitation["email"]], email_content, reply_to=REPLY_TO)
+    mail.send(SENDER, to or [invitation["email"]], email_content, reply_to=REPLY_TO)
 
 
 def render_html(message, invitation):
