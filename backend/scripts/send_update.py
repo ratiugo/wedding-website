@@ -218,9 +218,10 @@ def confirm_send(message, sample, can_send):
     prompts again, and "yes" is only offered if can_send. Return whether to send.
     """
     options = "Type yes to send, test" if can_send else "Type test"
+    us = ", ".join(REPLY_TO)
     while True:
         answer = input(
-            f"\n{options} to send a copy to {', '.join(REPLY_TO)}, or anything else to stop: "
+            f"\n{options} to send a copy to {us}, or anything else to stop: "
         ).strip()
         if answer == "yes" and can_send:
             return True
@@ -228,7 +229,7 @@ def confirm_send(message, sample, can_send):
             print("Nothing was sent.")
             return False
         send_email(message, sample, to=REPLY_TO)
-        print(f"Sent a test to {', '.join(REPLY_TO)}.")
+        print(f"Sent a test to {us}.")
 
 
 def send_to_recipients(table, message, recipients):
@@ -257,8 +258,8 @@ def send_email(message, invitation, to=None):
     """
     Send the update for an invitation to its email, or to the list `to` as a test.
 
-    Replies go to REPLY_TO, and bounce notifications to its first address. The List-Unsubscribe header
-    points to the invitation's opt-out page.
+    Replies go to REPLY_TO, and bounce notifications to its first address. The
+    List-Unsubscribe header points to the invitation's opt-out page.
     """
     email_content = mail.content(
         ("[Test] " if to else "") + message["subject"],

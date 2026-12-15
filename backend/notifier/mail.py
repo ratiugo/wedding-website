@@ -30,7 +30,10 @@ def send(sender, to, email_content, reply_to=()):
     address in reply_to, if given, and bounce notifications to the first.
     """
     reply = (
-        {"ReplyToAddresses": list(reply_to), "FeedbackForwardingEmailAddress": reply_to[0]}
+        {
+            "ReplyToAddresses": list(reply_to),
+            "FeedbackForwardingEmailAddress": reply_to[0],
+        }
         if reply_to
         else {}
     )

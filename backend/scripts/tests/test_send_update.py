@@ -185,7 +185,9 @@ def test_test_sends_a_copy_to_reply_to(monkeypatch):
 
     confirm_send(MESSAGE, invitation(), can_send=False)
 
-    assert sent_email()["Destination"] == {"ToAddresses": ["us@example.com", "you@example.com"]}
+    assert sent_email()["Destination"] == {
+        "ToAddresses": ["us@example.com", "you@example.com"]
+    }
 
 
 # The email
@@ -246,9 +248,13 @@ def test_the_unsubscribe_header_opens_the_invitations_opt_out_page():
 
 
 def test_a_test_send_goes_to_the_given_address_marked_test():
-    send_update.send_email(MESSAGE, invitation(), to=["us@example.com", "you@example.com"])
+    send_update.send_email(
+        MESSAGE, invitation(), to=["us@example.com", "you@example.com"]
+    )
 
-    assert sent_email()["Destination"] == {"ToAddresses": ["us@example.com", "you@example.com"]}
+    assert sent_email()["Destination"] == {
+        "ToAddresses": ["us@example.com", "you@example.com"]
+    }
     subject = sent_email()["Content"]["Simple"]["Subject"]["Data"]
     assert subject == "[Test] The itinerary is up"
 
