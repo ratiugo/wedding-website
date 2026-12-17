@@ -290,13 +290,21 @@ main.opt-out { max-width: 32rem; min-height: 80vh; display: flex; flex-direction
 }
 .photo-header h2 { margin: 0; color: var(--on-photo); font-size: clamp(2rem, 5vw, 3.25rem); text-shadow: var(--glow, 0 1px 4px rgba(0, 0, 0, .35), 0 0 22px rgba(0, 0, 0, .3)); }
 .photo-header + .section { padding-top: clamp(3rem, 7vw, 5rem); }
-/* Howe Sound, with the ferry. Shaded only right behind the title, so it reads over the
-   pale sky while the rest of the photo keeps its true colours. */
+/* Howe Sound, with the ferry. The photo itself isn't shaded; only a soft patch right
+   behind the title, so it reads over the pale sky. */
 #travel {
   --photo: url("../images/travel.webp");
   --crop: center 62%;
-  --shade: radial-gradient(ellipse 50% 35% at center, rgba(15, 18, 15, .3), rgba(15, 18, 15, .12) 60%, transparent);
+  --shade: linear-gradient(transparent, transparent);
   --glow: 0 1px 4px rgba(0, 0, 0, .5), 0 0 26px rgba(0, 0, 0, .5);
+}
+#travel h2 { position: relative; }
+#travel h2::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem -3rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(15, 18, 15, .32), rgba(15, 18, 15, .14) 55%, transparent);
 }
 /* The campsite at sunset. Its sky is bright behind the title, so the middle is shaded
    a touch more, fading out gently. */
