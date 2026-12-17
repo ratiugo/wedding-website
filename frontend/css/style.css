@@ -302,9 +302,14 @@ main.opt-out { max-width: 32rem; min-height: 80vh; display: flex; flex-direction
 #travel h2::before {
   content: "";
   position: absolute;
-  inset: -1.5rem -3rem;
+  /* Taller than the title and no wider than the phone's padding, so the patch fades out
+     in every direction instead of stopping at the screen's edges. */
+  inset: -5.5rem -1.5rem;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(15, 18, 15, .32), rgba(15, 18, 15, .14) 55%, transparent);
+  /* Eases out in small steps, so no edge shows. */
+  background: radial-gradient(closest-side,
+    rgba(15, 18, 15, .2), rgba(15, 18, 15, .16) 25%, rgba(15, 18, 15, .1) 50%,
+    rgba(15, 18, 15, .045) 72%, rgba(15, 18, 15, .015) 88%, transparent);
 }
 /* The campsite at sunset. Its sky is bright behind the title, so the middle is shaded
    a touch more, fading out gently. */
